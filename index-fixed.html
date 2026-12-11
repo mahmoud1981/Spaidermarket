@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Spider Market - سوق إلكتروني متعدد التجار والعملات">
+  <title>Spider Market | السوق الإلكتروني</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">S</span><span>SPIDER <b>MARKET</b></span></a>
+    <nav>
+      <a href="#home" data-i18n="home">الرئيسية</a>
+      <a href="#market" data-i18n="market">السوق</a>
+      <a href="#sellers" data-i18n="sellers">التجار</a>
+      <a href="#wallet" data-i18n="wallet">المحفظة</a>
+    </nav>
+    <div class="top-actions">
+      <button class="ghost" id="langBtn">EN</button>
+      <button class="ghost" id="loginBtn" data-i18n="login">دخول</button>
+      <button class="primary" id="registerBtn" data-i18n="join">انضم الآن</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <span class="eyebrow" data-i18n="eyebrow">منصة واحدة • تجار متعددون • خيارات دفع متنوعة</span>
+        <h1 data-i18n="heroTitle">كل ما تحتاجه،<br><em>في سوق واحد.</em></h1>
+        <p data-i18n="heroText">اكتشف المنتجات والخدمات من تجار متعددين، وأدر مشترياتك وطلباتك من مكان واحد.</p>
+        <div class="hero-actions">
+          <a class="primary link-button" href="#market" data-i18n="browse">تصفح السوق</a>
+          <a class="outline link-button" href="#seller-join" data-i18n="becomeSeller">انضم كتاجر</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>24/7</strong><small data-i18n="available">متاح دائماً</small></div>
+          <div><strong>6</strong><small data-i18n="currencies">عملات مدعومة مبدئياً</small></div>
+          <div><strong>5%</strong><small data-i18n="commission">عمولة المنصة الافتراضية</small></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="glass-card main-card"><span class="card-label">SPIDER MARKET</span><div class="spider-icon">✳</div><h3 data-i18n="marketplace">سوقك الرقمي</h3><p data-i18n="secureExperience">تجربة تسوق موحدة</p></div>
+        <div class="float-card float-a"><span>₿</span><div><b>BTC</b><small>Crypto</small></div></div>
+        <div class="float-card float-b"><span>$</span><div><b>USD</b><small>Payments</small></div></div>
+      </div>
+    </section>
+
+    <section class="section" id="market">
+      <div class="section-heading"><div><span class="eyebrow" data-i18n="discover">اكتشف</span><h2 data-i18n="featured">منتجات مختارة</h2></div><div class="search-wrap"><input id="searchInput" placeholder="ابحث عن منتج..." data-i18n-placeholder="search"><span>⌕</span></div></div>
+      <div class="filters" id="categoryFilters">
+        <button class="filter active" data-category="all" data-i18n="all">الكل</button>
+        <button class="filter" data-category="electronics" data-i18n="electronics">إلكترونيات</button>
+        <button class="filter" data-category="fashion" data-i18n="fashion">أزياء</button>
+        <button class="filter" data-category="home" data-i18n="homeGoods">المنزل</button>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <section class="seller-banner" id="seller-join">
+      <div><span class="eyebrow" data-i18n="forMerchants">لأصحاب الأعمال</span><h2 data-i18n="growBusiness">وسّع تجارتك مع Spider Market</h2><p data-i18n="merchantText">أنشئ متجرك، أضف منتجاتك، وتابع الطلبات والمبيعات من لوحة تحكم واحدة.</p></div>
+      <button class="primary" id="sellerBtn" data-i18n="createStore">ابدأ كتاجر</button>
+    </section>
+
+    <section class="section" id="sellers">
+      <div class="section-heading"><div><span class="eyebrow" data-i18n="platform">المنصة</span><h2 data-i18n="tools">أدوات لكل مستخدم</h2></div></div>
+      <div class="feature-grid">
+        <article class="feature"><span class="feature-icon">▦</span><h3 data-i18n="customerAccount">حساب العميل</h3><p data-i18n="customerDesc">تصفح المنتجات، إدارة السلة، ومتابعة الطلبات.</p></article>
+        <article class="feature"><span class="feature-icon">⌂</span><h3 data-i18n="merchantDashboard">لوحة التاجر</h3><p data-i18n="merchantDesc">إدارة المنتجات والمخزون والطلبات والأرباح.</p></article>
+        <article class="feature"><span class="feature-icon">◈</span><h3 data-i18n="walletManagement">إدارة المحفظة</h3><p data-i18n="walletDesc">عرض أرصدة منفصلة وسجل عمليات لكل عملة.</p></article>
+      </div>
+    </section>
+
+    <section class="section wallet-section" id="wallet">
+      <div class="section-heading"><div><span class="eyebrow" data-i18n="walletPreview">معاينة المحفظة</span><h2 data-i18n="multiCurrency">محفظة متعددة العملات</h2></div><span class="demo-tag" data-i18n="demo">بيانات تجريبية</span></div>
+      <div class="wallet-panel">
+        <div class="wallet-intro"><div><small data-i18n="availableBalance">الرصيد المتاح</small><h3>— — —</h3><p data-i18n="connectBackend">تظهر الأرصدة الفعلية بعد ربط الخادم ومزود الحفظ المرخص.</p></div><span class="wallet-symbol">◈</span></div>
+        <div class="asset-list" id="assetList"></div>
+        <p class="notice" data-i18n="walletNotice">هذه واجهة توضيحية فقط. لا توجد تحويلات أو عمليات حفظ أصول حقيقية في هذه النسخة.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-mark">S</span><span>SPIDER <b>MARKET</b></span></a><p>© <span id="year"></span> Spider Market. <span data-i18n="rights">جميع الحقوق محفوظة.</span></p><span class="footer-note" data-i18n="footerNote">نسخة تطوير أولية</span></footer>
+
+  <div class="toast" id="toast" role="status"></div>
+  <dialog id="accountDialog">
+    <form method="dialog" class="dialog-card">
+      <button class="close" aria-label="إغلاق">×</button>
+      <span class="eyebrow">SPIDER MARKET</span><h2 id="dialogTitle">إنشاء حساب</h2>
+      <label data-i18n="fullName">الاسم الكامل</label><input required placeholder="الاسم">
+      <label data-i18n="email">البريد الإلكتروني</label><input required type="email" placeholder="name@example.com">
+      <label data-i18n="password">كلمة المرور</label><input required type="password" minlength="8" placeholder="••••••••">
+      <button class="primary full" id="dialogSubmit" value="submit" data-i18n="continue">متابعة</button>
+      <small data-i18n="demoForm">نموذج واجهة تجريبية؛ لا يتم إنشاء حساب فعلي.</small>
+    </form>
+  </dialog>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
