@@ -1,52 +1,35 @@
-# Spider Market — Starter Project
+# Backend (to be implemented)
 
-مشروع أولي منظم لواجهة Spider Market مع ملف قاعدة بيانات PostgreSQL منفصل ومواصفات الخادم الخلفي.
+This folder documents the intended API boundary. GitHub Pages cannot run this service.
+Deploy the API to a server/container platform and connect it to PostgreSQL.
 
-## بنية المشروع
+Suggested stack:
+- Python 3.12 + Django REST Framework
+- PostgreSQL 16+
+- Redis for queues/cache (optional)
+- Object storage for product images
+- A licensed payment/custody provider for any real-money or crypto operations
 
-```text
-Spider-Market/
-├── index.html
-├── assets/
-│   ├── css/style.css
-│   └── js/app.js
-├── database/
-│   └── schema.sql
-├── backend/
-│   └── README.md
-├── .gitignore
-└── README.md
-```
+## Initial API groups
+- `POST /api/v1/auth/register`
+- `POST /api/v1/auth/login`
+- `GET /api/v1/catalog/products`
+- `GET /api/v1/merchants/{slug}`
+- `POST /api/v1/orders`
+- `GET /api/v1/customer/orders`
+- `GET /api/v1/merchant/orders`
+- `GET /api/v1/wallets`
+- `GET /api/v1/wallets/{id}/transactions`
+- `POST /api/v1/withdrawals`
 
-## تشغيل الواجهة محلياً
-1. فك ضغط الحزمة.
-2. افتح `index.html` في المتصفح، أو شغّل خادماً محلياً من مجلد المشروع:
-   `python -m http.server 8000`
-3. افتح `http://localhost:8000`.
+## Security baseline
+- HTTPS only; short-lived access tokens and rotating refresh tokens.
+- Password hashing with Argon2id.
+- Server-side authorization on every resource; never trust role or price values from browser.
+- Rate limiting, CSRF protection where cookie auth is used, input validation and audit logging.
+- Idempotency keys for payment, order and withdrawal requests.
+- Signed webhook verification from payment/custody providers.
+- Multi-factor authentication for merchant/admin and withdrawal changes.
+- Secrets only in environment variables/secret manager, never in Git.
 
-الواجهة الحالية تعرض بيانات منتجات ومحفظة تجريبية. نموذج التسجيل لا ينشئ حساباً حقيقياً، والسلة لا تنشئ طلباً مدفوعاً.
-
-## رفع الواجهة على GitHub Pages
-1. أنشئ مستودع GitHub جديداً باسم `spider-market`.
-2. ارفع محتويات هذا المجلد إلى جذر المستودع.
-3. من Settings → Pages اختر النشر من الفرع `main` والمجلد `/root`.
-4. احفظ الإعداد وانتظر بناء الموقع.
-
-GitHub Pages يستضيف ملفات الواجهة الثابتة فقط. لا يستضيف PostgreSQL ولا يشغّل Django أو أي API server.
-
-## قاعدة البيانات
-الملف `database/schema.sql` هو مخطط بداية لـ PostgreSQL. أنشئ قاعدة بيانات PostgreSQL على مزود استضافة قواعد بيانات، ثم نفّذ الملف بعد مراجعته. لا تضع بيانات الاتصال أو كلمات المرور داخل المستودع.
-
-## مكونات لم تُنفذ بعد
-- API وخادم خلفي فعلي.
-- تسجيل دخول آمن وإدارة صلاحيات.
-- ربط المنتجات والطلبات بقاعدة البيانات.
-- نظام دفتر مالي مزدوج القيد مع اختبارات توازن.
-- مزود دفع وحفظ أصول مرخص وتكامل Webhooks.
-- التحقق القانوني والتنظيمي ومتطلبات KYC/AML بحسب البلدان المستهدفة.
-
-## العملات والعمولة
-الواجهة والمخطط يتضمنان USD وUSDT وBTC وETH وUSDC وBNB. العمولة الافتراضية في ملف التاجر 5% وقابلة للضبط. لا تعتبر هذه العملات أو الأرصدة مفعلة فعلياً لمجرد وجودها في الواجهة أو قاعدة البيانات.
-
-## تنبيه أمني
-هذه حزمة تأسيسية وليست نسخة إنتاجية. لا تستخدمها لاستقبال أموال أو حفظ أصول أو تنفيذ سحوبات حقيقية قبل استكمال الخادم والتدقيق الأمني والتعاقد مع مزود مرخص ومراجعة المتطلبات القانونية.
+No real wallet, payment, custody, deposit or withdrawal integration is included in this starter package.
